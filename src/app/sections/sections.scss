@@ -30,13 +30,37 @@ section.postres {
 }
 
 section.salsas {
+    // Bordes ondulados arriba y abajo (máscara): la sección no corta en recto contra el negro
+    --onda: 30px;
     background: $mostaza;
     color: $tinta;
     border-top: 0;
+    padding-top: calc(72px + var(--onda));
+    padding-bottom: calc(64px + var(--onda));
+    $arriba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 32' preserveAspectRatio='none'%3E%3Cpath d='M0 16C80 16 120 4 200 6S330 28 420 22 560 16 600 16V32H0Z'/%3E%3C/svg%3E");
+    $abajo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 32' preserveAspectRatio='none'%3E%3Cpath d='M0 16C70 16 150 28 240 24S380 4 470 8 560 16 600 16V0H0Z'/%3E%3C/svg%3E");
+    -webkit-mask: $arriba top left / 600px var(--onda) repeat-x,
+        linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--onda) + 2px) no-repeat,
+        $abajo bottom left / 600px var(--onda) repeat-x;
+    mask: $arriba top left / 600px var(--onda) repeat-x,
+        linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--onda) + 2px) no-repeat,
+        $abajo bottom left / 600px var(--onda) repeat-x;
 
     &::before {
+        top: var(--onda);
         background: $tinta;
     }
+
+    @media (max-width: 575px) {
+        --onda: 20px;
+        padding-top: calc(56px + var(--onda));
+        padding-bottom: calc(48px + var(--onda));
+    }
+}
+
+// La sección siguiente no muestra su línea de arriba contra la onda
+section.salsas + section {
+    border-top: 0;
 }
 
 // ===== Primera pantalla: hero (85%) + marquee (15%) =====

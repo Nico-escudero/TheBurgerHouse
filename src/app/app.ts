@@ -140,6 +140,13 @@ export class App {
           duration: 0.6,
           stagger: 0.025,
           scrollTrigger: { trigger: titulo, start: 'top 95%', once: true },
+          // Al terminar se vuelve a texto plano (el relleno líquido con background-clip: text
+          // no pinta sobre letras separadas en <div> con transform) y arranca el llenado:
+          // el líquido sube solo y el título queda mostaza
+          onComplete: () => {
+            letras.revert();
+            titulo.classList.add('is-lleno');
+          },
         });
         return () => letras.revert();
       },

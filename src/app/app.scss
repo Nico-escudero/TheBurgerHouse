@@ -149,6 +149,26 @@
 
         color: transparent;
         -webkit-text-stroke: 2px rgba(255, 255, 255, .35);
+        // Líquido mostaza: el fondo se recorta con la forma del texto. La imagen es 3 veces más alta
+        // que el título (arriba vacío, ola en el medio, abajo lleno): al bajarla, el líquido sube.
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23F2B83B' d='M0 150C25 140 25 140 50 150S75 160 100 150 125 140 150 150 175 160 200 150V300H0Z'/%3E%3C/svg%3E") 0 0 / 200% 300% repeat-x;
+        -webkit-background-clip: text;
+        background-clip: text;
+        transition: -webkit-text-stroke-color 1.2s $ease;
+
+        // .is-lleno la pone app.ts cuando terminan de subir las letras (al llegar al footer) y no se saca
+        &.is-lleno {
+            -webkit-text-stroke-color: $mostaza;
+            animation:
+                footer-subir 4.5s cubic-bezier(.45, 0, .25, 1) forwards,
+                footer-ola 1.6s linear 3;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &.is-lleno {
+                animation-duration: .01s;
+            }
+        }
     }
 
     p {
@@ -193,5 +213,18 @@
         &__link {
             scroll-snap-align: start;
         }
+    }
+}
+
+// Footer: el líquido sube (de vacío a lleno) mientras la ola se desplaza de costado
+@keyframes footer-subir {
+    to {
+        background-position-y: 100%;
+    }
+}
+
+@keyframes footer-ola {
+    to {
+        background-position-x: -200%;
     }
 }

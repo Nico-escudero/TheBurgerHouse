@@ -83,6 +83,15 @@
         ],
         "createdAt": "2026-11-07T15:34:10.999Z",
         "reason": "false positive: <img [src]=\"url\"> is an Angular property binding to a signed URL, rendered only inside @if (comprobanteUrl(); as url) so src is never empty"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/app.scss"
+        ],
+        "createdAt": "2026-11-17T13:02:13.767Z",
+        "reason": "Claude: solid single-color mostaza fill clipped to text for the footer hover fill animation the user requested; not a multi-color gradient"
       }
     ]
   }

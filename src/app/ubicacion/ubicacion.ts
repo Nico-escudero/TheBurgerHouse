@@ -32,6 +32,12 @@ export class Ubicacion {
     () => this.menu.config()['direccion'] || DIRECCION_RESPALDO,
   );
 
+  // Para la etiqueta del mapa: agrega la ciudad si la dirección guardada no la trae
+  protected readonly direccionCiudad = computed(() => {
+    const d = this.direccion();
+    return /tandil/i.test(d) ? d : `${d} · Tandil`;
+  });
+
   protected readonly whatsapp = computed(() =>
     (this.menu.config()['whatsapp'] || WHATSAPP_RESPALDO).replace(/\D/g, ''),
   );
@@ -51,6 +57,15 @@ export class Ubicacion {
   protected readonly linkComoLlegar =
     'https://www.google.com/maps/dir/?api=1&destination=' +
     encodeURIComponent('The Burger House, Maipú 1712, Tandil, Buenos Aires');
+
+  // Mapa tipo moneda: false = frente ilustrado, true = mapa real de Google
+  protected readonly girado = signal(false);
+
+  // Gira la moneda y pasa el foco a la otra cara (la que queda oculta se vuelve inert)
+  protected girar(destino: HTMLElement): void {
+    this.girado.update((g) => !g);
+    setTimeout(() => destino.focus({ preventScroll: true }));
+  }
 
   // Abierto / cerrado: solo en el navegador (en el prerender quedaría fija la hora del build)
   protected readonly abierto = signal<boolean | null>(null);

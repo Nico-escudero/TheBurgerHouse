@@ -76,17 +76,11 @@ export class Hero {
           )
           .from('.hero__saludo', { autoAlpha: 0, duration: 0.8 }, 0.9);
 
-        // Al scrollear: el texto se va antes que la foto (parallax suave)
+        // Al scrollear: solo el texto sube un poco (parallax suave). La burger queda en su lugar.
         const salida = { trigger: host, start: 'top top', end: 'bottom top', scrub: true };
         // Solo en desktop y sin movimiento reducido: en mobile el texto, la foto y los SVG quedan fijos
         if (!reducido) gsap.matchMedia().add('(min-width: 768px)', () => {
           gsap.to('.hero__texto', { y: -60, ease: 'none', scrollTrigger: salida });
-          gsap.to('.hero__visual', {
-            y: 70,
-            ease: 'none',
-            force3D: false,
-            scrollTrigger: { ...salida },
-          });
         });
 
         // El botón "rebota" un poco al pasar el mouse
