@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "nombre": "House (Sweet Bacon)",
+    "descripcion": "Salsa a base de mayonesa y ketchup, con un suave toque de cilantro y jengibre",
+    "orden": 1,
+    "activo": true
+  },
+  {
+    "id": 2,
+    "nombre": "Mil-House (Meat & Cheese)",
+    "descripcion": "Salsa a base de mayonesa, ketchup, mostaza, pepinillos y cebolla picados",
+    "orden": 2,
+    "activo": true
+  },
+  {
+    "id": 3,
+    "nombre": "Monster (Monster)",
+    "descripcion": "Salsa a base de ketchup y cebolla picada",
+    "orden": 3,
+    "activo": true
+  },
+  {
+    "id": 4,
+    "nombre": "Big-House (Big House)",
+    "descripcion": "Salsa a base de mayonesa, mostaza y ketchup",
+    "orden": 4,
+    "activo": true
+  },
+  {
+    "id": 5,
+    "nombre": "Lactonesa de cebolla (Mush Burger)",
+    "descripcion": "Emulsión a base de leche saborizada con cebolla",
+    "orden": 5,
+    "activo": true
+  }
+]

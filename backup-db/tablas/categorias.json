@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "nombre": "Burgers",
+    "slug": "burgers",
+    "orden": 1,
+    "modo": "card"
+  },
+  {
+    "id": 2,
+    "nombre": "Acompañamientos",
+    "slug": "acompanamientos",
+    "orden": 2,
+    "modo": "card"
+  },
+  {
+    "id": 3,
+    "nombre": "Extras",
+    "slug": "extras",
+    "orden": 3,
+    "modo": "fila"
+  },
+  {
+    "id": 4,
+    "nombre": "Postres",
+    "slug": "postres",
+    "orden": 4,
+    "modo": "card"
+  },
+  {
+    "id": 5,
+    "nombre": "Bebidas",
+    "slug": "bebidas",
+    "orden": 5,
+    "modo": "fila"
+  }
+]

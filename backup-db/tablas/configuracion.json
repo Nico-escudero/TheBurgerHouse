@@ -1,0 +1,30 @@
+[
+  {
+    "clave": "recibiendo_pedidos",
+    "valor": "true"
+  },
+  {
+    "clave": "whatsapp",
+    "valor": "54924941234567"
+  },
+  {
+    "clave": "direccion",
+    "valor": "Maipú 1712, Tandil"
+  },
+  {
+    "clave": "alias_transferencia",
+    "valor": "prueba.tranferencia"
+  },
+  {
+    "clave": "cbu_transferencia",
+    "valor": ""
+  },
+  {
+    "clave": "titular_transferencia",
+    "valor": "Nicolas Escudero"
+  },
+  {
+    "clave": "banco_transferencia",
+    "valor": "Banco provincia"
+  }
+]

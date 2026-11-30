@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "backup-db/menu.html"
+        ],
+        "createdAt": "2026-11-30T01:39:53.005Z",
+        "reason": "Claude: colores medidos (#bbb y #f5b041 sobre #1c1c1c ~9:1, #eee sobre #111), sobre AA; página interna de backup"
+      }
+    ]
+  }
+}
